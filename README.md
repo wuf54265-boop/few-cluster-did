@@ -42,7 +42,7 @@ repo/
 
 ## 三、运行环境
 
-- Python 3.13
+- Python 3.13.14（版本锁定见 requirements.txt；pandas 为必需依赖，未锁定版本）
 - 第三方库（以脚本实际 `import` 为准，已逐文件核验）：
   `numpy`、`pandas`、`statsmodels`（p2b/p3）、`matplotlib`（p2b）、`scipy`（p3c）。
 - 可选：`fontTools`——仅用于 p2b 的中文字体子集化（Windows 下图内中文渲染）；
@@ -64,7 +64,7 @@ python code/p3c_pillar1_gw.py      # 第 5 步：真 y_gw 版支柱一（依赖�
 
 ## 五、随机种子
 
-所有随机化均由脚本内固定种子驱动，结果逐位可复现（跨软件版本/环境可能存在浮点末位差异，论文 8.4 节有说明）：
+所有随机化均由脚本内固定种子驱动，结果逐位可复现（逐位复现以稿件 Data Availability 与补充表 S4 列明的环境为准：Python 3.13.14、numpy 2.4.6、scipy 1.18.0、statsmodels 0.15.0，另需 pandas，未锁定版本；跨版本/环境可能存在浮点末位差异）：
 
 - `p3c_montecarlo.py` 与 `p3c_pillar1_gw.py`：`SEED = 20261101`；
 - `p3_inference.py` 与 `p3b_montecarlo.py`：`SEED = 20261031`（bootstrap 种子族，与上者配合使用）；
